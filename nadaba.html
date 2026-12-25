@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadaba Bloopers</title>
+  <style>
+    :root {
+      --bg: #fdfaf2;
+      --card: #fff;
+      --ink: #111;
+      --muted: #4b5563;
+      --accent: #facc15;
+      --ig: #e1306c;
+      --dot: rgba(17, 17, 17, 0.14);
+      --bar-bg: #111;
+      --bar-text: #facc15;
+    }
+
+    body.dark {
+      --bg: #121216;
+      --card: #1c1c22;
+      --ink: #f4f4f5;
+      --muted: #b4b4c0;
+      --dot: rgba(255, 255, 255, 0.1);
+      --bar-bg: #facc15;
+      --bar-text: #111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      line-height: 1.5;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Komponen border & shadow khas neo-brutalist */
+    .box {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--card);
+      border-bottom: 2.5px solid var(--ink);
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-actions { display: flex; gap: 8px; }
+
+    /* Tombol Umum */
+    .btn {
+      display: inline-block;
+      padding: 9px 16px;
+      border: 2.5px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-tt { background: var(--ink); color: var(--bg); }
+    .btn-ig { background: var(--ig); color: #fff; }
+    .btn-accent { background: var(--accent); color: #111; }
+    .btn-ghost { background: var(--card); color: var(--ink); }
+
+    /* Teks Berjalan (Marquee) */
+    .marquee {
+      overflow: hidden;
+      background: var(--bar-bg);
+      color: var(--bar-text);
+      border-bottom: 2.5px solid var(--ink);
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: jalan 20s linear infinite;
+    }
+
+    @keyframes jalan {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Hero */
+    .container { max-width: 980px; margin: 0 auto; padding: 36px 20px 56px; }
+
+    .hero {
+      padding: 34px 24px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .sticker {
+      display: inline-block;
+      background: var(--accent);
+      color: #111;
+      border: 2px solid var(--ink);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      transform: rotate(-2deg);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 54px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Header Section */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    /* Grid Lanyard Pass */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .kartu {
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kartu:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .pass-top {
+      height: 54px;
+      border-bottom: 2.5px solid var(--ink);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .hole {
+      width: 34px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+    }
+
+    .pass-no {
+      background: #fff;
+      color: #111;
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .pass-body {
+      padding: 0 18px 18px;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 2.5px solid var(--ink);
+      margin: -36px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      overflow: hidden;
+      background: #333;
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .peran {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ig);
+      margin: 2px 0 8px;
+    }
+
+    .bio { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; flex: 1; }
+
+    .mini-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+    .mini-links a {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1.8px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg);
+    }
+
+    .mini-links a:hover { background: var(--accent); color: #111; }
+
+    /* Popup Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .tutup {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: #fff;
+      color: #111;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 0 22px 24px; }
+    #mBio { font-size: 14px; color: var(--muted); margin: 10px 0 18px; }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border-top: 2.5px solid var(--ink);
+      background: var(--card);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="brand">Nadaba Bloopers</div>
+    <div class="nav-actions">
+      <button class="btn btn-accent" id="btnAcak">Acak Pass</button>
+      <button class="btn btn-ghost" id="btnTema">Gelap</button>
+    </div>
+  </nav>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      ★ NADABA BLOOPERS ★ 6 ANGGOTA ★ INSTAGRAM &amp; TIKTOK ★ DOKUMENTASI &amp; KESERUAN ★
+      ★ NADABA BLOOPERS ★ 6 ANGGOTA ★ INSTAGRAM &amp; TIKTOK ★ DOKUMENTASI &amp; KESERUAN ★
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero box">
+      <span class="sticker">CREW PASS • 2026</span>
+      <h1>Nadaba Bloopers</h1>
+      <p>
+        Enam orang, satu circle, satu akun TikTok bareng. Tempat kita kumpul, bikin konten seru,
+        dan nyimpen momen yang terlalu sayang kalau nggak diabadikan.
+      </p>
+      <img src="WhatsApp Image 2026-12-26 at 05.13.22.jpeg" width="450" alt="">
+      <div class="btn-row">
+        <a class="btn btn-tt" href="https://www.tiktok.com/@nadaba.bloopers?_r=1&_t=ZS-9CX44zIN8gW" target="_blank" rel="noopener noreferrer">
+          TikTok @nadaba.bloopers
+        </a>
+        <a class="btn btn-ig" href="https://www.instagram.com/nadababloppers?fqnt=MWZuNmVxemoyMGc5MA==" target="_blank" rel="noopener noreferrer">
+          IG @nadababloppers
+        </a>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Kartu Anggota (6)</h2>
+      <small style="color: var(--muted); font-weight: 700;">Klik kartu buat detail pass</small>
+    </div>
+
+    <div class="grid" id="listAnggota"></div>
+  </main>
+
+  <!-- Modal Detail Pass -->
+  <div class="modal" id="modal">
+    <div class="modal-box box">
+      <button class="tutup" id="btnTutup" aria-label="Tutup">&times;</button>
+      <div class="pass-top" id="mTop">
+        <span class="pass-no" id="mNo"></span>
+      </div>
+      <div class="modal-body">
+        <div class="avatar" id="mAvatar"></div>
+        <h2 id="mNama"></h2>
+        <p class="peran" id="mPeran"></p>
+        <p id="mBio"></p>
+        <div class="btn-row">
+          <a class="btn btn-ig" id="mIg" target="_blank" rel="noopener noreferrer"></a>
+          <a class="btn btn-tt" id="mTt" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 Nadaba Bloopers — All Crew Reserved</footer>
+
+  <script>
+    // Ubah peran, bio, atau isi `foto: "namafile.jpg"` (taruh foto satu folder dengan file ini)
+    const anggota = [
+      {
+        nama: "Azriel", inisial: "AZ", warna: "#2563eb", foto: "WhatsApp Image 2026-12-26 at 05.30.35.jpeg",
+        peran: "Crew #01",
+        bio: "Pagi cerah minum air kelapa, Duduk santai sambil bawa pensil. Kalau hidup ingin selalu bahagia, Cukup berteman akrab bersama Azriel.",
+        igUser: "@azriel_az15",
+        igUrl: "https://www.instagram.com/azriel_az15?evlk=MTNrbDNkeTE1eXo0dw==",
+        ttUser: "@cihuyyyy820",
+        ttUrl: "https://www.tiktok.com/@cihuyyyy820?_r=1&_t=ZS-9CX40sFWt8P"
+      },
+      {
+        nama: "Danur", inisial: "DN", warna: "#ea580c", foto: "WhatsApp Image 2026-12-26 at 05.29.40.jpeg",
+        peran: "Crew #02",
+        bio: "Pergi ke pasar membeli tahu, Jangan lupa sekalian beli sayur. Kalau hatimu sedang terasa rindu, Ayo langsung main ke rumah Danur.",
+        igUser: "@danurhmnr",
+        igUrl: "https://www.instagram.com/danurhmnr?avpt=MTh4cTA3ZWpvemZkbA==",
+        ttUser: "@kfccfcmcd",
+        ttUrl: "https://www.tiktok.com/@kfccfcmcd?_r=1&_t=ZS-9CX3mjQ0YfU"
+      },
+      {
+        nama: "Bagas", inisial: "BG", warna: "#15803d", foto: "WhatsApp Image 2026-12-26 at 05.31.09.jpeg",
+        peran: "Crew #03",
+        bio: "Sore-sore minum es kelapa muda, Sambil makan rujak buah nanas. Jangan pernah merasa takut mencoba, Semangat terus bersama si Bagas.",
+        igUser: "@sanddriano",
+        igUrl: "https://www.instagram.com/sanddriano?cnvx=ejE5eHFxcDJkNHpt",
+        ttUser: "@bagaspvtra",
+        ttUrl: "https://www.tiktok.com/@bagaspvtra?_r=1&_t=ZS-9CX3jpqCSYf"
+      },
+      {
+        nama: "Arthur", inisial: "AR", warna: "#db2777", foto: "WhatsApp Image 2026-12-26 at 05.28.48.jpeg",
+        peran: "Crew #04",
+        bio: "Burung terbang tinggi di udara, Hinggap sebentar di pinggir sumur. Biar makin seru acara kita, Jangan lupa ajak juga si Arthur.",
+        igUser: "@dausss_06",
+        igUrl: "https://www.instagram.com/dausss_06?dmpr=dzVycDZrY3dtdnZh",
+        ttUser: "@khuturrr_",
+        ttUrl: "https://www.tiktok.com/@khuturrr_?_r=1&_t=ZS-9CX3i19P8ia"
+      },
+      {
+        nama: "Alfi", inisial: "AL", warna: "#7e22ce", foto: "WhatsApp Image 2026-12-26 at 05.29.20.jpeg",
+        peran: "Crew #05",
+        bio: "Hujan turun membasahi kota, Enaknya ngopi di warung yang rapi. Banyak teman bikin hati gembira, Apalagi kalau nongkrong bareng Alfi.",
+        igUser: "@piiallp_ii",
+        igUrl: "https://www.instagram.com/piiallp_ii?evlk=MXdoYXVyd2QxZGJ1eQ==",
+        ttUser: "@vilarty",
+        ttUrl: "https://www.tiktok.com/@vilarty?_r=1&_t=ZS-9CX3dpQUUXE"
+      },
+      {
+        nama: "Nicky", inisial: "NK", warna: "#0e7490", foto: "WhatsApp Image 2026-12-26 at 05.30.13.jpeg",
+        peran: "Crew #06",
+        bio: "Berjalan santai menyusuri taman, Sambil melangkahkan kedua kaki. Senangnya punya banyak teman, Paling asyik kalau ditemani Nicky.",
+        igUser: "@nickyabynn",
+        igUrl: "https://www.instagram.com/nickyabynn?gwpx=MWlsbDNua3hobXdzNg==",
+        ttUser: "@nickyyy2_",
+        ttUrl: "https://www.tiktok.com/@nickyyy2_?_r=1&_t=ZS-9CX3fxodhbg"
+      }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const isiAvatar = (m) => m.foto ? `<img src="${m.foto}" alt="${m.nama}">` : m.inisial;
+
+    // Render semua kartu anggota
+    $("listAnggota").innerHTML = anggota.map((m, i) => `
+      <article class="kartu box" onclick="bukaModal(${i})">
+        <div class="pass-top" style="background:${m.warna}">
+          <span class="hole"></span>
+          <span class="pass-no">PASS #0${i + 1}</span>
+        </div>
+        <div class="pass-body">
+          <div class="avatar" style="background:${m.warna}">${isiAvatar(m)}</div>
+          <h3>${m.nama}</h3>
+          <p class="peran">${m.peran}</p>
+          <p class="bio">${m.bio}</p>
+          <div class="mini-links" onclick="event.stopPropagation()">
+            <a href="${m.igUrl}" target="_blank" rel="noopener noreferrer">IG ${m.igUser}</a>
+            <a href="${m.ttUrl}" target="_blank" rel="noopener noreferrer">TT ${m.ttUser}</a>
+          </div>
+        </div>
+      </article>
+    `).join("");
+
+    // Fungsi popup detail
+    const modal = $("modal");
+
+    function bukaModal(i) {
+      const m = anggota[i];
+      $("mTop").style.background = m.warna;
+      $("mNo").textContent = `PASS #0${i + 1}`;
+      $("mAvatar").style.background = m.warna;
+      $("mAvatar").innerHTML = isiAvatar(m);
+      $("mNama").textContent = m.nama;
+      $("mPeran").textContent = m.peran;
+      $("mBio").textContent = m.bio;
+      $("mIg").textContent = `IG ${m.igUser}`;
+      $("mIg").href = m.igUrl;
+      $("mTt").textContent = `TT ${m.ttUser}`;
+      $("mTt").href = m.ttUrl;
+      modal.style.display = "flex";
+    }
+
+    const tutupModal = () => (modal.style.display = "none");
+    $("btnTutup").onclick = tutupModal;
+    modal.onclick = (e) => { if (e.target === modal) tutupModal(); };
+    document.onkeydown = (e) => { if (e.key === "Escape") tutupModal(); };
+
+    // Tombol Acak Pass & Mode Gelap
+    $("btnAcak").onclick = () => bukaModal(Math.floor(Math.random() * anggota.length));
+    $("btnTema").onclick = (e) => {
+      document.body.classList.toggle("dark");
+      e.target.textContent = document.body.classList.contains("dark") ? "Terang" : "Gelap";
+    };
+  </script>
+</body>
+</html>
